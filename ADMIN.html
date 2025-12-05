@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin CDFP</title>
+</head>
+<body>
+<h2>Área Administrativa</h2>
+<p>Introduza a password:</p>
+<input type="password" id="pw" />
+<button onclick="enter()">Entrar</button>
+
+
+<div id="content"></div>
+
+
+<script>
+const ADMIN_PW = "AdminCDFP25!";
+
+
+async function enter() {
+const pw = document.getElementById('pw').value;
+if (pw !== ADMIN_PW) {
+alert("Password errada.");
+return;
+}
+
+
+const res = await fetch('athletes.json');
+const athletes = await res.json();
+
+
+document.getElementById('content').innerHTML = athletes.map(a => `
+<p>${a.id} — ${a.name}</p>
+`).join('');
+}
+</script>
+</body>
+</html>

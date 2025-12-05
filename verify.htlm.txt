@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verificação</title>
+</head>
+<body>
+<h2>Verificação do Atleta</h2>
+<p>Introduza a password:</p>
+
+
+<input type="password" id="pw" placeholder="Password" />
+<button onclick="verify()">Entrar</button>
+
+
+<div id="content"></div>
+
+
+<script>
+const PASS = "CDFPfalcao25";
+
+
+async function verify() {
+const input = document.getElementById('pw').value;
+if (input !== PASS) {
+alert("Password incorreta.");
+return;
+}
+
+
+const url = new URLSearchParams(window.location.search);
+const id = url.get('id');
+const res = await fetch('athletes.json');
+const athletes = await res.json();
+const a = athletes.find(x => x.id == id);
+
+
+if (!a) {
+document.getElementById('content').innerHTML = "Atleta não encontrado.";
+return;
+}
+
+
+document.getElementById('content').innerHTML = `
+<h2>Informação válida ✔</h2>
+<img src="${a.photo}" width="150" />
+<p><strong>Nome:</strong> ${a.name}</p>
+<p><strong>Data de nascimento:</strong> ${a.dob}</p>
+<p><strong>Clube:</strong> ${a.club}</p>
+<p><strong>Contacto emergência:</strong> ${a.emergency}</p>
+`;
+}
+</script>
+</body>
+</html>

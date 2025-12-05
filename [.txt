@@ -1,0 +1,18 @@
+[
+{
+"id": 1,
+"name": "Atleta Exemplo 1",
+"photo": "assets/placeholder.png",
+"dob": "2001-05-10",
+"club": "CDFP",
+"emergency": "+351 900 000 000"
+},
+{
+"id": 2,
+"name": "Atleta Exemplo 2",
+"photo": "assets/placeholder.png",
+"dob": "2002-03-15",
+"club": "CDFP",
+"emergency": "+351 911 111 111"
+}
+]
